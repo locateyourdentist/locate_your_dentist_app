@@ -4,7 +4,6 @@ import 'package:locate_your_dentist/common_widgets/common_textfield.dart';
 import 'package:locate_your_dentist/common_widgets/common_textstyles.dart';
 import 'package:locate_your_dentist/modules/auth/login_screen/login_controller.dart';
 import 'package:get/get.dart';
-import 'package:locate_your_dentist/modules/auth/login_screen/service_locations.dart';
 import 'package:locate_your_dentist/modules/plans/plan_controller.dart';
 import 'package:locate_your_dentist/web_modules/common/common_widgets_web.dart';
 import '../../../common_widgets/color_code.dart';
@@ -42,11 +41,11 @@ class _AddBranchesWebState extends State<AddBranchesWeb> {
     }
     if (loginController.selectedDistrict != null &&
         loginController.selectedDistrict!.isNotEmpty) {
-      await loginController.fetchTalukas(loginController.selectedDistricts);
+      await loginController.fetchTalukas([loginController.selectedDistrict!]);
     }
     if (loginController.selectedTaluka != null &&
         loginController.selectedTaluka!.isNotEmpty) {
-      await loginController.fetchVillages(loginController.selectedTalukas);
+      await loginController.fetchVillages([loginController.selectedTaluka!]);
     }
 
     loginController.update();
@@ -55,17 +54,16 @@ class _AddBranchesWebState extends State<AddBranchesWeb> {
   Future<void> _refresh() async {
     await loginController.getBranchDetails(context);
     //loginController.getProfileByUserId(Api.userInfo.read('userId')??"", context);
-    final position = await LocationService.getCurrentLocation();
+    // This page only lists branches and navigates to RegisterWebPage to
+    // actually add/edit one — it never reads latitude/longitude itself.
+    // Fetching the admin's current GPS position here was pure pollution of
+    // shared controller state: it could silently overwrite a branch's
+    // address-geocoded coordinates with the admin's own current location
+    // if RegisterWebPage's pincode-based geocoding didn't happen to
+    // retrigger. Removed; RegisterWebPage derives coordinates from the
+    // branch's own typed address instead.
     if (loginController.userData.isNotEmpty) {
       setProfileData(loginController.userData.first);
-    }
-    if (position != null) {
-      loginController.latitude = position.latitude;
-      loginController.longitude = position.longitude;
-      print('latt${loginController.latitude}long${loginController.longitude}');
-      debugPrint(
-        'User location: Lat ${position.latitude}, Lng ${position.longitude}',
-      );
     }
   }
 

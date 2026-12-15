@@ -126,10 +126,10 @@ class _RegisterWebPageState extends State<RegisterWebPage> {
       await loginController.fetchDistricts(loginController.selectedState!);
     }
     if (loginController.selectedDistrict!.isNotEmpty) {
-      await loginController.fetchTalukas(loginController.selectedDistricts);
+      await loginController.fetchTalukas([loginController.selectedDistrict!]);
     }
     if (loginController.selectedTaluka!.isNotEmpty) {
-      await loginController.fetchVillages(loginController.selectedTalukas);
+      await loginController.fetchVillages([loginController.selectedTaluka!]);
     }
 
     loginController.update();
@@ -170,7 +170,16 @@ class _RegisterWebPageState extends State<RegisterWebPage> {
   }
 
   Future<void> _refresh() async {
-    await getLocation();
+    final isNewRegistration =
+        Api.userInfo.read('token') == null || Get.arguments?['userId'] == "0";
+    // Editing an existing profile already has an address on file and
+    // geocodes it from the typed fields (_fetchLatLngFromAddress) — asking
+    // for a fresh GPS fix here only risks a permission/location error
+    // dialog with nothing useful to show for it. Only prompt for current
+    // location on a brand-new registration, where there's no address yet.
+    if (isNewRegistration) {
+      await getLocation();
+    }
     loadJobDescription(loginController.descriptionData);
     await loginController.fetchStates();
     if (loginController.userData.isNotEmpty) {

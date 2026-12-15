@@ -272,11 +272,11 @@ class _ClinicEditProfileState extends State<ClinicEditProfile> {
     }
     if (loginController.selectedDistrict != null &&
         loginController.selectedDistrict!.isNotEmpty) {
-      await loginController.fetchTalukas(loginController.selectedDistricts);
+      await loginController.fetchTalukas([loginController.selectedDistrict!]);
     }
     if (loginController.selectedTaluka != null &&
         loginController.selectedTaluka!.isNotEmpty) {
-      await loginController.fetchVillages(loginController.selectedTalukas);
+      await loginController.fetchVillages([loginController.selectedTaluka!]);
     }
     loginController.update();
   }
