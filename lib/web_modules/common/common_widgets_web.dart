@@ -296,14 +296,6 @@ class _CommonFooterState extends State<CommonFooter> {
               () =>
                   launchWebsite("https://www.instagram.com/locateyourdentist/"),
             ),
-            _socialIcon(
-              "assets/images/youtube.png",
-              () => launchWebsite("https://youtube.com"),
-            ),
-            _socialIcon(
-              "assets/images/linkein.png",
-              () => launchWebsite("https://linkedin.com"),
-            ),
           ],
         ),
       ],

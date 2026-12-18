@@ -349,8 +349,10 @@ class _ModernUserTableState extends State<ModernUserTable> {
         loginController.longitude = position.longitude;
       }
     }
-    String distance = loginController.selectedDistance1.toString() ?? "0";
-    if (distance != "0") {
+    final distanceValue =
+        double.tryParse(loginController.selectedDistance ?? '') ?? 0;
+    String distance = distanceValue.toString();
+    if (distanceValue != 0) {
       await getLocation();
     } else {
       loginController.latitude = null;

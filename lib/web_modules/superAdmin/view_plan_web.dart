@@ -1027,7 +1027,12 @@ class PlanDetailsWidget extends StatelessWidget {
       return const Center(child: Text("No plan details found"));
     }
     final plans = planList.first["details"]?["plan"];
-    if (plans == null) {
+    if (plans == null ||
+        (plans["basePlan"] == null &&
+            plans["jobPlan"] == null &&
+            plans["webinarPlan"] == null &&
+            plans["posterPlan"] == null &&
+            plans["addonsPlan"] == null)) {
       return const Center(child: Text("No plan data available"));
     }
 

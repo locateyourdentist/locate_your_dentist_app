@@ -994,7 +994,8 @@ Future<void> launchCall(String input) async {
 
 class CommonSettingContainer extends StatefulWidget {
   final String images;
-  const CommonSettingContainer({super.key, required this.images});
+  final String? url;
+  const CommonSettingContainer({super.key, required this.images, this.url});
   @override
   State<CommonSettingContainer> createState() => _CommonSettingContainerState();
 }
@@ -1003,23 +1004,26 @@ class _CommonSettingContainerState extends State<CommonSettingContainer> {
   @override
   Widget build(BuildContext context) {
     double s = MediaQuery.of(context).size.width;
-    return Container(
-      height: s * 0.13,
-      width: s * 0.12,
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(10),
-        border: Border.all(color: AppColors.grey, width: 0.3),
-        color: AppColors.white,
-      ),
-      child: ClipRRect(
-        borderRadius: BorderRadius.circular(10),
-        child: Padding(
-          padding: const EdgeInsets.all(8.0),
-          child: Image.asset(
-            widget.images,
-            color: AppColors.black,
-            fit: BoxFit.cover,
-            //height: s * 1,width: s*0.0006,
+    return GestureDetector(
+      onTap: widget.url == null ? null : () => launchCall(widget.url!),
+      child: Container(
+        height: s * 0.13,
+        width: s * 0.12,
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(10),
+          border: Border.all(color: AppColors.grey, width: 0.3),
+          color: AppColors.white,
+        ),
+        child: ClipRRect(
+          borderRadius: BorderRadius.circular(10),
+          child: Padding(
+            padding: const EdgeInsets.all(8.0),
+            child: Image.asset(
+              widget.images,
+              color: AppColors.black,
+              fit: BoxFit.cover,
+              //height: s * 1,width: s*0.0006,
+            ),
           ),
         ),
       ),

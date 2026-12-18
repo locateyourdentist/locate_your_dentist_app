@@ -932,6 +932,7 @@ class _RegisterWebPageState extends State<RegisterWebPage> {
               hint: "Google map Link",
               icon: Icons.location_on,
               controller: loginController.locationController,
+              validator: (value) => null,
               // fillColor: AppColors.white,
               // borderColor: AppColors.grey,
             ),

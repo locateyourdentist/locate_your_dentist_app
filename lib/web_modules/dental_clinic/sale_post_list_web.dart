@@ -9,6 +9,7 @@ import 'package:locate_your_dentist/modules/product_services/sale_post_controlle
 import 'package:locate_your_dentist/model/salePostModel.dart';
 import 'package:locate_your_dentist/common_widgets/sale_share_utils.dart';
 import 'package:locate_your_dentist/common_widgets/quill_message_utils.dart';
+import 'package:locate_your_dentist/common_widgets/common_widget_all.dart';
 import '../../common_widgets/color_code.dart';
 import '../../modules/product_services/service_controller.dart';
 
@@ -405,28 +406,15 @@ class _SalePostListWebPageState extends State<SalePostListWebPage> {
 
                       const SizedBox(height: 24),
 
-                      if (posts.isEmpty)
-                        Padding(
-                          padding: const EdgeInsets.symmetric(vertical: 60),
-                          child: Center(
-                            child: Column(
-                              children: [
-                                Icon(
-                                  Icons.inventory_2_outlined,
-                                  size: 70,
-                                  color: Colors.grey.shade300,
-                                ),
-                                const SizedBox(height: 12),
-                                Text(
-                                  "No listings found",
-                                  style: AppTextStyles.caption(
-                                    context,
-                                    color: Colors.grey,
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
+                      if (serviceController.isLoading && posts.isEmpty)
+                        buildShimmerEmptyWidget(
+                          MediaQuery.of(context).size.width,
+                        )
+                      else if (posts.isEmpty)
+                        buildEmptyState(
+                          context,
+                          message: "No listings found",
+                          icon: Icons.inventory_2_outlined,
                         )
                       else
                         LayoutBuilder(

@@ -787,6 +787,7 @@ class _FilterSidebarState extends State<FilterSidebar> {
                 loginController.selectedJobType = null;
                 loginController.selectedSalary = null;
                 loginController.selectedDistricts.clear();
+                loginController.selectedTalukas.clear();
                 loginController.selectedDistance1 = 0.0;
                 loginController.latitude = null;
                 loginController.longitude = null;

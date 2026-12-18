@@ -14,11 +14,16 @@ class AboutUsPage extends StatelessWidget {
     final size = MediaQuery.of(context).size.width;
     return Scaffold(
       backgroundColor: AppColors.white,
-      appBar: AppBar(title: Text('About Us',style: AppTextStyles.subtitle(context,color: AppColors.white),),
-        iconTheme: const IconThemeData(color: AppColors.white), flexibleSpace: Container(
+      appBar: AppBar(
+        title: Text(
+          'About Us',
+          style: AppTextStyles.subtitle(context, color: AppColors.white),
+        ),
+        iconTheme: const IconThemeData(color: AppColors.white),
+        flexibleSpace: Container(
           decoration: const BoxDecoration(
             gradient: LinearGradient(
-              colors: [AppColors.primary,AppColors.secondary],
+              colors: [AppColors.primary, AppColors.secondary],
               begin: Alignment.topLeft,
               end: Alignment.bottomRight,
             ),
@@ -36,15 +41,16 @@ class AboutUsPage extends StatelessWidget {
                   ShaderMask(
                     shaderCallback: (Rect bounds) {
                       return const LinearGradient(
-                        colors: [
-                         AppColors.primary,AppColors.secondary
-                        ],
+                        colors: [AppColors.primary, AppColors.secondary],
                         begin: Alignment.topLeft,
                         end: Alignment.bottomRight,
                       ).createShader(bounds);
                     },
-                    child: Icon(Icons.medical_services_rounded,
-                        size: size * 0.25, color: AppColors.white),
+                    child: Icon(
+                      Icons.medical_services_rounded,
+                      size: size * 0.25,
+                      color: AppColors.white,
+                    ),
                   ),
                   const SizedBox(height: 12),
                   Text(
@@ -71,84 +77,95 @@ class AboutUsPage extends StatelessWidget {
 
             _title("Our Vision"),
             _desc(
-                "To modernize the dental industry by enabling fast communication, trusted collaboration, and seamless workflows across India."),
+              "To modernize the dental industry by enabling fast communication, trusted collaboration, and seamless workflows across India.",
+            ),
             const SizedBox(height: 20),
 
             _title("What We Offer"),
-            _bullet("Dental Clinics", "Find labs, post jobs, hire professionals."),
+            _bullet(
+              "Dental Clinics",
+              "Find labs, post jobs, hire professionals.",
+            ),
             _bullet("Dental Labs", "Connect with clinics & manage orders."),
             _bullet("Dental Shops", "Showcase dental materials & products."),
-            _bullet("Dental Mechanics", "Provide support and build connections."),
+            _bullet(
+              "Dental Mechanics",
+              "Provide support and build connections.",
+            ),
             _bullet("Consultants", "Share expertise and guide professionals."),
-            _bullet("Job Seekers", "Find jobs, apply instantly, build profiles."),
+            _bullet(
+              "Job Seekers",
+              "Find jobs, apply instantly, build profiles.",
+            ),
             _bullet("State Admin", "Manage users and verify data."),
             _bullet("Super Admin", "Full system analytics and control."),
             const SizedBox(height: 20),
 
             _title("Why Choose Us?"),
             _desc(
-                "• Unified platform for all dental needs\n• Modern & simple UI\n• Verified professionals\n• Pan-India availability\n• Smart search & instant connections"),
+              "• Unified platform for all dental needs\n• Modern & simple UI\n• Verified professionals\n• Pan-India availability\n• Smart search & instant connections",
+            ),
             const SizedBox(height: 25),
 
             _title("Our Mission"),
             _desc(
-                "To empower every dental professional with digital tools that save time, boost growth, and improve patient care."),
+              "To empower every dental professional with digital tools that save time, boost growth, and improve patient care.",
+            ),
             const SizedBox(height: 30),
 
             Center(
               child: Text(
                 "© ${DateTime.now().year} Dental Connect — All Rights Reserved",
                 textAlign: TextAlign.center,
-                style: TextStyle(
-                  color: Colors.grey[500],
-                  fontSize: 13,
-                ),
+                style: TextStyle(color: Colors.grey[500], fontSize: 13),
               ),
             ),
-            CommonListTile(
-              title: 'Help',
-              onTap: () => Get.toNamed('/'),
-            ),
+            CommonListTile(title: 'Help', onTap: () => Get.toNamed('/')),
             CommonListTile(
               title: 'Privacy Policy',
-                onTap: () {
-                  Api.userInfo.write('legalPage','Privacy Policy');
-                  Get.toNamed('/viewLegalMobilePage');
-                }            ),
+              onTap: () {
+                Api.userInfo.write('legalPage', 'Privacy Policy');
+                Get.toNamed('/viewLegalMobilePage');
+              },
+            ),
             CommonListTile(
               title: 'Terms & Conditions',
               onTap: () {
-               Api.userInfo.write('legalPage','Terms & Conditions');
+                Api.userInfo.write('legalPage', 'Terms & Conditions');
                 Get.toNamed('/viewLegalMobilePage');
-              }
-              ),
-              CommonListTile(
+              },
+            ),
+            CommonListTile(
               title: 'Cookie Policy',
               onTap: () {
-              Api.userInfo.write('legalPage','Cookie Policy');
-              Get.toNamed('/viewLegalMobilePage');
-              }
-              ),
-              CommonListTile(
+                Api.userInfo.write('legalPage', 'Cookie Policy');
+                Get.toNamed('/viewLegalMobilePage');
+              },
+            ),
+            CommonListTile(
               title: 'Refund Policy',
               onTap: () {
-              Api.userInfo.write('legalPage','Refund Policy');
-              Get.toNamed('/viewLegalMobilePage');
-              }    ),
-              CommonListTile(
+                Api.userInfo.write('legalPage', 'Refund Policy');
+                Get.toNamed('/viewLegalMobilePage');
+              },
+            ),
+            CommonListTile(
               title: 'Disclaimer',
               onTap: () {
-              Api.userInfo.write('legalPage','Disclaimer');
-              Get.toNamed('/viewLegalMobilePage');
-              }    ),
-              Text('follow us on',
+                Api.userInfo.write('legalPage', 'Disclaimer');
+                Get.toNamed('/viewLegalMobilePage');
+              },
+            ),
+            Text(
+              'follow us on',
               style: TextStyle(
-              fontSize: size*0.03,
-              fontWeight: FontWeight.bold,
-              decoration: TextDecoration.underline,
-              decorationColor: AppColors.primary,
-              decorationThickness: 2,
-              ),),
+                fontSize: size * 0.03,
+                fontWeight: FontWeight.bold,
+                decoration: TextDecoration.underline,
+                decorationColor: AppColors.primary,
+                decorationThickness: 2,
+              ),
+            ),
             SizedBox(height: size * 0.02),
 
             const Padding(
@@ -156,31 +173,36 @@ class AboutUsPage extends StatelessWidget {
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.start,
                 children: [
-                  CommonSettingContainer(images: "assets/images/facebook.png"),
+                  CommonSettingContainer(
+                    images: "assets/images/facebook.png",
+                    url:
+                        "https://www.facebook.com/profile.php?id=61592405806582",
+                  ),
                   SizedBox(width: 10),
-                  CommonSettingContainer(images: "assets/images/instagram.png"),
-                  SizedBox(width: 10),
-                  CommonSettingContainer(images: "assets/images/youtube.png"),
-                  SizedBox(width: 10),
-                  CommonSettingContainer(images: "assets/images/linkein.png"),
+                  CommonSettingContainer(
+                    images: "assets/images/instagram.png",
+                    url: "https://www.instagram.com/locateyourdentist/",
+                  ),
                 ],
               ),
             ),
 
             SizedBox(height: size * 0.01),
-            Text('App Version',
-                style: AppTextStyles.subtitle(context, color: AppColors.black)),
+            Text(
+              'App Version',
+              style: AppTextStyles.subtitle(context, color: AppColors.black),
+            ),
             SizedBox(height: size * 0.01),
-            Text('v0.0.1',
-                style: AppTextStyles.caption(context, color: AppColors.grey)),
+            Text(
+              'v0.0.1',
+              style: AppTextStyles.caption(context, color: AppColors.grey),
+            ),
           ],
         ),
       ),
       bottomNavigationBar: CommonBottomNavigation(currentIndex: 0),
-
     );
   }
-
 
   Widget _title(String text) {
     return Text(
@@ -213,7 +235,7 @@ class AboutUsPage extends StatelessWidget {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Icon(Icons.check_circle,color: AppColors.primary, size: 20),
+          const Icon(Icons.check_circle, color: AppColors.primary, size: 20),
           const SizedBox(width: 8),
           Expanded(
             child: RichText(
@@ -223,7 +245,9 @@ class AboutUsPage extends StatelessWidget {
                   TextSpan(
                     text: "$title: ",
                     style: const TextStyle(
-                        fontWeight: FontWeight.bold, color: Colors.black),
+                      fontWeight: FontWeight.bold,
+                      color: Colors.black,
+                    ),
                   ),
                   TextSpan(text: desc),
                 ],

@@ -526,8 +526,11 @@ class _userTypeListState extends State<userTypeList> {
                                               );
                                             }
                                             String distance =
-                                                (loginController
-                                                            .selectedDistance1 ??
+                                                (double.tryParse(
+                                                          loginController
+                                                                  .selectedDistance ??
+                                                              '',
+                                                        ) ??
                                                         0)
                                                     .toString();
 

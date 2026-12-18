@@ -61,8 +61,15 @@ class _InvoiceListPageState extends State<InvoiceListPage> {
       ),
       body: GetBuilder<PlanController>(
         builder: (controller) {
+          if (planController.isLoading && planController.invoiceList.isEmpty) {
+            return buildShimmerEmptyWidget(size);
+          }
           return planController.invoiceList.isEmpty
-              ? buildShimmerEmptyWidget(size)
+              ? buildEmptyState(
+                  context,
+                  message: "No purchases found",
+                  icon: Icons.receipt_long_outlined,
+                )
               : ListView.builder(
                   padding: const EdgeInsets.all(16),
                   itemCount: planController.invoiceList.length,

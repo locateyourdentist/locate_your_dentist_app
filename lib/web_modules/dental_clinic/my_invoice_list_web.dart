@@ -79,8 +79,19 @@ class _InvoiceListPageWebState extends State<InvoiceListPageWeb> {
                               ),
                             ),
 
-                          if (planController.invoiceList.isEmpty)
+                          if (planController.isLoading &&
+                              planController.invoiceList.isEmpty)
                             Expanded(child: buildShimmerEmptyWidget(width)),
+
+                          if (!planController.isLoading &&
+                              planController.invoiceList.isEmpty)
+                            Expanded(
+                              child: buildEmptyState(
+                                context,
+                                message: "No purchases found",
+                                icon: Icons.receipt_long_outlined,
+                              ),
+                            ),
 
                           if (planController.invoiceList.isNotEmpty)
                             Expanded(

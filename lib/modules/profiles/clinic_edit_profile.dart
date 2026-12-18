@@ -404,8 +404,8 @@ class _ClinicEditProfileState extends State<ClinicEditProfile> {
                       hint: "Clinic Name",
                       icon: Icons.location_on,
                       controller: loginController.typeNameController,
-                      // fillColor: AppColors.white,
-                      // borderColor: AppColors.grey,
+                      fillColor: AppColors.white,
+                      borderColor: AppColors.primary,
                     ),
                     SizedBox(height: size * 0.03),
 
@@ -420,7 +420,7 @@ class _ClinicEditProfileState extends State<ClinicEditProfile> {
                       children: [
                         Container(
                           decoration: BoxDecoration(
-                            color: Colors.grey.shade100,
+                            color: Colors.white,
                             borderRadius: const BorderRadius.only(
                               topLeft: Radius.circular(10),
                               topRight: Radius.circular(10),
@@ -466,16 +466,16 @@ class _ClinicEditProfileState extends State<ClinicEditProfile> {
                         icon: Icons.location_on,
                         controller: loginController.emailController,
                         readOnly: true,
-                        // fillColor: AppColors.white,
-                        // borderColor: AppColors.grey,
+                        fillColor: AppColors.white,
+                        borderColor: AppColors.primary,
                       ),
                     SizedBox(height: size * 0.03),
                     CustomTextField(
                       hint: "Mobile Number",
                       icon: Icons.location_on,
                       controller: loginController.mobileController,
-                      // fillColor: AppColors.white,
-                      // borderColor: AppColors.grey,
+                      fillColor: AppColors.white,
+                      borderColor: AppColors.primary,
                       maxLength: 10,
                     ),
                     SizedBox(height: size * 0.03),
@@ -485,8 +485,8 @@ class _ClinicEditProfileState extends State<ClinicEditProfile> {
                       icon: Icons.location_on,
                       controller: loginController.locationController,
                       validator: (value) => null,
-                      // fillColor: AppColors.white,
-                      // borderColor: AppColors.grey,
+                      fillColor: AppColors.white,
+                      borderColor: AppColors.primary,
                     ),
                     SizedBox(height: size * 0.03),
                     CustomTextField(
@@ -494,8 +494,9 @@ class _ClinicEditProfileState extends State<ClinicEditProfile> {
                       icon: Icons.web,
                       controller: loginController.websiteController,
                       validator: (value) => null,
-                      // fillColor: AppColors.white,
-                      // borderColor: AppColors.grey,
+
+                      fillColor: AppColors.white,
+                      borderColor: AppColors.primary,
                     ),
                     SizedBox(height: size * 0.03),
 
@@ -906,7 +907,7 @@ class _ClinicEditProfileState extends State<ClinicEditProfile> {
                                   final district = controller.districts
                                       .firstWhere((d) => d == val);
                                   print('sub district selected$district');
-                                  await controller.fetchTalukas(district);
+                                  await controller.fetchTalukas([district]);
                                   controller.update();
                                 }
                               },
@@ -956,18 +957,16 @@ class _ClinicEditProfileState extends State<ClinicEditProfile> {
                                 controller: _talukaCtrl,
                                 excludeSelected: false,
                                 onChanged: (val) async {
-                                  // setState(() => loginController.selectedTaluka = val);
-                                  setState(
-                                    () => loginController.selectedTalukas = [
-                                      val!,
-                                    ],
-                                  );
                                   if (val != null) {
+                                    setState(() {
+                                      loginController.selectedTaluka = val;
+                                      loginController.selectedTalukas = [val];
+                                    });
                                     _villageCtrl.value = null;
                                     loginController.villages.clear();
-                                    await loginController.fetchVillages(
-                                      loginController.selectedTalukas,
-                                    );
+                                    await loginController.fetchVillages([
+                                      val,
+                                    ]);
                                     loginController.update();
                                   }
                                 },

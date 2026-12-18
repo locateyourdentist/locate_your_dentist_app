@@ -7,6 +7,7 @@ import 'package:locate_your_dentist/modules/product_services/service_controller.
 import 'package:locate_your_dentist/model/salePostModel.dart';
 import 'package:locate_your_dentist/common_widgets/sale_share_utils.dart';
 import 'package:locate_your_dentist/common_widgets/quill_message_utils.dart';
+import 'package:locate_your_dentist/common_widgets/common_widget_all.dart';
 import '../../common_widgets/color_code.dart';
 
 /// Hover/lift affordance used purely for a modern, tactile feel on
@@ -339,26 +340,13 @@ class _SalePostListPageState extends State<SalePostListPage> {
             ),
 
             Expanded(
-              child: posts.isEmpty
-                  ? Center(
-                      child: Column(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          Icon(
-                            Icons.inventory_2_outlined,
-                            size: 70,
-                            color: Colors.grey.shade300,
-                          ),
-                          const SizedBox(height: 12),
-                          Text(
-                            "No listings found",
-                            style: AppTextStyles.caption(
-                              context,
-                              color: Colors.grey,
-                            ),
-                          ),
-                        ],
-                      ),
+              child: serviceController.isLoading && posts.isEmpty
+                  ? buildShimmerEmptyWidget(size)
+                  : posts.isEmpty
+                  ? buildEmptyState(
+                      context,
+                      message: "No listings found",
+                      icon: Icons.inventory_2_outlined,
                     )
                   : ListView.builder(
                       padding: const EdgeInsets.fromLTRB(16, 16, 16, 24),

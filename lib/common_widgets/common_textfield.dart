@@ -30,7 +30,7 @@ class CustomTextField extends StatefulWidget {
     this.keyboardType,
     this.readOnly = false,
     this.onTap,
-    this.prefixIcon
+    this.prefixIcon,
   });
   @override
   State<CustomTextField> createState() => _CustomTextFieldState();
@@ -46,8 +46,8 @@ class _CustomTextFieldState extends State<CustomTextField> {
 
   @override
   Widget build(BuildContext context) {
-    final Color fill = widget.fillColor ?? Colors.grey[100]!;
-    final Color outerBorderColor = widget.borderColor ?? Colors.white;
+    final Color fill = widget.fillColor ?? Colors.white!;
+    final Color outerBorderColor = widget.borderColor ?? AppColors.primary;
     return TextFormField(
       controller: widget.controller,
       obscureText: widget.isPassword ? _obscureText : false,
@@ -63,10 +63,7 @@ class _CustomTextFieldState extends State<CustomTextField> {
         labelText: widget.hint,
         labelStyle: AppTextStyles.caption(context, color: AppColors.grey),
         prefixIcon: widget.prefixIcon != null
-            ? Icon(
-          widget.prefixIcon,
-          color: AppColors.grey,
-        )
+            ? Icon(widget.prefixIcon, color: AppColors.grey)
             : null,
         suffixIcon: widget.isPassword
             ? IconButton(
@@ -144,7 +141,6 @@ class CustomDropdownField extends StatelessWidget {
     this.fillColor,
     this.borderColor,
     this.prefixIcon,
-
   });
   @override
   Widget build(BuildContext context) {
@@ -171,10 +167,7 @@ class CustomDropdownField extends StatelessWidget {
           ),
           //prefixIcon: Icon(icon, color: AppColors.grey),
           prefixIcon: prefixIcon != null
-              ? Icon(
-            prefixIcon,
-            color: AppColors.grey,
-          )
+              ? Icon(prefixIcon, color: AppColors.grey)
               : null,
           filled: true,
           fillColor: fill,

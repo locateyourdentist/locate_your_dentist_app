@@ -1209,11 +1209,11 @@ class LoginController extends GetxController {
           selectedDistrict = user.address["district"] ?? "";
         }
         if (selectedDistrict != null && selectedDistrict!.isNotEmpty) {
-          await fetchTalukas(selectedDistricts);
+          await fetchTalukas([selectedDistrict!]);
           selectedTaluka = user.address["city"] ?? "";
         }
         if (selectedTaluka != null && selectedTaluka!.isNotEmpty) {
-          await fetchVillages(selectedTalukas);
+          await fetchVillages([selectedTaluka!]);
           selectedVillage = user.address["area"] ?? "";
         }
         String normalize(String value) => value.trim().toLowerCase();
