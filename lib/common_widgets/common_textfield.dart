@@ -147,8 +147,8 @@ class CustomDropdownField extends StatelessWidget {
     final size = MediaQuery.of(context).size;
     //final Color outerBorderColor = borderColor ?? Colors.white;
     //final Color fill = fillColor ?? Colors.grey[100]!;
-    final Color fill = fillColor ?? Colors.grey[100]!;
-    final Color outerBorderColor = borderColor ?? Colors.white;
+    final Color fill = fillColor ?? Colors.white!;
+    final Color outerBorderColor = borderColor ?? AppColors.primary;
     return SizedBox(
       //height: size.width * 0.16,
       child: InputDecorator(

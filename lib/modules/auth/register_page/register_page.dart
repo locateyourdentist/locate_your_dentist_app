@@ -1481,16 +1481,17 @@ class _RegisterPageState extends State<RegisterPage> {
                                                           color: Colors.black,
                                                         ),
                                                     closedFillColor:
-                                                        Colors.grey[100],
+                                                        Colors.white,
                                                     expandedFillColor:
                                                         Colors.white,
                                                     closedBorder: Border.all(
-                                                      color: AppColors.white,
+                                                      color: AppColors
+                                                          .primaryLight2,
                                                       width: 1.5,
                                                     ),
                                                     expandedBorder: Border.all(
                                                       color: AppColors.primary,
-                                                      width: 1.5,
+                                                      width: 2,
                                                     ),
                                                   ),
                                               onChanged: (val) {
