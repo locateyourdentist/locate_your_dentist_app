@@ -347,8 +347,11 @@ class _ViewJobWebinarState extends State<ViewJobWebinar> {
                         child: Column(
                           children: [
                             const SizedBox(height: 0.05),
-                            buildShimmerEmptyWidget(size),
-                            // Text('No data found',style: AppTextStyles.caption(context,color: AppColors.black),),
+                            buildEmptyState(
+                              context,
+                              message: "No Data found",
+                              icon: Icons.work_history_outlined,
+                            ), // Text('No data found',style: AppTextStyles.caption(context,color: AppColors.black),),
                           ],
                         ),
                       ),
@@ -357,7 +360,7 @@ class _ViewJobWebinarState extends State<ViewJobWebinar> {
                         child: Column(
                           children: [
                             const SizedBox(height: 0.05),
-                            // buildShimmerEmptyWidget(size),
+                            buildShimmerEmptyWidget(size),
                             // Text('No data found',style: AppTextStyles.caption(context,color: AppColors.black),),
                           ],
                         ),

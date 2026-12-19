@@ -34,10 +34,14 @@ class _ViewPlanState extends State<ViewPlan> {
     int duration = int.tryParse(durationStr) ?? 0;
     DateTime start = DateTime.now();
     DateTime end = start.add(Duration(days: duration));
-    return {
-      "startDate": "${start.day}-${start.month}-${start.year}",
-      "endDate": "${end.day}-${end.month}-${end.year}",
-    };
+    // YYYY-MM-DD, matching the backend's own calculatePlanDates
+    // (userController.js, toISOString().split('T')[0]) used for the
+    // auto-assigned Free plan - previously this produced D-M-YYYY instead,
+    // so the same user's different plan types ended up with inconsistent
+    // date formats in the same document.
+    String iso(DateTime d) =>
+        "${d.year.toString().padLeft(4, '0')}-${d.month.toString().padLeft(2, '0')}-${d.day.toString().padLeft(2, '0')}";
+    return {"startDate": iso(start), "endDate": iso(end)};
   }
 
   void openCheckout({
@@ -180,10 +184,12 @@ class _ViewPlanState extends State<ViewPlan> {
       int duration = int.tryParse(durationStr) ?? 0;
       DateTime start = DateTime.now();
       DateTime end = start.add(Duration(days: duration));
-      return {
-        "startDate": "${start.day}-${start.month}-${start.year}",
-        "endDate": "${end.day}-${end.month}-${end.year}",
-      };
+      // YYYY-MM-DD, matching the backend's own calculatePlanDates
+      // (userController.js, toISOString().split('T')[0]) - see the
+      // class-level calculatePlanDates above for the full explanation.
+      String iso(DateTime d) =>
+          "${d.year.toString().padLeft(4, '0')}-${d.month.toString().padLeft(2, '0')}-${d.day.toString().padLeft(2, '0')}";
+      return {"startDate": iso(start), "endDate": iso(end)};
     }
 
     bool isPosterActive = false;
@@ -3139,9 +3145,20 @@ class PlanDetailsWidget extends StatelessWidget {
       if (date.isEmpty) return '';
       try {
         final parts = date.split('-');
-        final day = int.parse(parts[0]);
-        final month = int.parse(parts[1]);
-        final year = int.parse(parts[2]);
+        // Plans are stored in two different formats depending on when/how
+        // they were created: YYYY-MM-DD (current, matches the backend's own
+        // calculatePlanDates) or the older D-M-YYYY. Detect by which segment
+        // is 4 digits instead of assuming one or the other.
+        int day, month, year;
+        if (parts[0].length == 4) {
+          year = int.parse(parts[0]);
+          month = int.parse(parts[1]);
+          day = int.parse(parts[2]);
+        } else {
+          day = int.parse(parts[0]);
+          month = int.parse(parts[1]);
+          year = int.parse(parts[2]);
+        }
         // Some older/test records stored a non-4-digit year; parsing those
         // "succeeds" but produces a nonsense date (e.g. "Jun 17, 0008"), which
         // is more confusing than just showing the raw stored string.

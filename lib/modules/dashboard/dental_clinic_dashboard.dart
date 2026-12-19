@@ -1093,7 +1093,12 @@ class _DentalClinicDashboardState extends State<DentalClinicDashboard> {
                                               ),
 
                                         jobController.webinarList.isEmpty
-                                            ? buildShimmerEmptyWidget(size)
+                                            ? buildEmptyState(
+                                                context,
+                                                message: "No Data found",
+                                                icon:
+                                                    Icons.work_history_outlined,
+                                              )
                                             : AnimationLimiter(
                                                 child: ListView.builder(
                                                   itemCount: jobController

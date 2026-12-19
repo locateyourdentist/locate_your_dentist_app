@@ -148,6 +148,7 @@ class SettingsSidebarDrawer extends StatelessWidget {
               : {"title": "My Subscription", "page": "/viewPlanPage"},
           {"title": "Sales Instrumental Page", "page": "/salePostListPage"},
           {"title": "Sales List Page", "page": "/salePostListWebPage"},
+          {"title": "Job/Webinars", "page": "/viewJobWebinarPage"},
           {"title": "Create Scrolling Ads Post", "page": "/createPostImages"},
           {"title": "My Purchases", "page": "/viewInvoiceListPage"},
           {"title": "Services", "page": "/viewServiceList"},
