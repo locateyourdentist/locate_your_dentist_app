@@ -26,16 +26,22 @@ class _FilterResultPageState extends State<FilterResultPage> {
   final GlobalKey<ScaffoldState> _scaffoldKeyFilter =
       GlobalKey<ScaffoldState>();
   final args = Get.arguments as Map<String, dynamic>?;
-  // @override
-  // void initState(){
-  //   super.initState();
-  //   _refresh();
-  // }
+  @override
+  void initState() {
+    super.initState();
+    _refresh();
+  }
 
   Future<void> _refresh() async {
     await loginController.fetchStates();
-    loginController.getProfileDetails(
-      Api.userInfo.read('selectedUserType'),
+    // Anonymous/guest visitors (no token) are assumed to be patients
+    // looking for clinics, so they're always restricted to "Dental
+    // Clinic" here - same restriction the Apply button below applies -
+    // otherwise this page would show every userType by default until the
+    // user manually opens the filter drawer and taps Apply.
+    final bool isGuest = Api.userInfo.read('token') == null;
+    await loginController.getProfileDetails(
+      isGuest ? "Dental Clinic" : (loginController.filterUserType ?? ""),
       loginController.selectedState,
       loginController.selectedDistricts,
       loginController.selectedTalukas,
