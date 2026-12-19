@@ -2911,7 +2911,7 @@ class _ViewPlanState extends State<ViewPlan> {
                                                                                                                     'startDate': startDate,
                                                                                                                     'endDate': endDate,
                                                                                                                     'amount': amount,
-                                                                                                                    'name': 'Scrolling Ads Plan',
+                                                                                                                    'name': 'postPlan',
                                                                                                                     'planName': plan.postPlanName.toString(),
                                                                                                                     'mobileNumber':
                                                                                                                         Api.userInfo.read(
@@ -2942,7 +2942,7 @@ class _ViewPlanState extends State<ViewPlan> {
                                                                                                                 'startDate': startDate,
                                                                                                                 'endDate': endDate,
                                                                                                                 'amount': amount,
-                                                                                                                'name': 'Scrolling Ads Plan',
+                                                                                                                'name': 'postPlan',
                                                                                                                 'planName': plan.postPlanName.toString(),
                                                                                                                 'mobileNumber':
                                                                                                                     Api.userInfo.read(
@@ -3142,6 +3142,10 @@ class PlanDetailsWidget extends StatelessWidget {
         final day = int.parse(parts[0]);
         final month = int.parse(parts[1]);
         final year = int.parse(parts[2]);
+        // Some older/test records stored a non-4-digit year; parsing those
+        // "succeeds" but produces a nonsense date (e.g. "Jun 17, 0008"), which
+        // is more confusing than just showing the raw stored string.
+        if (year < 1000) return date;
 
         final dateTime = DateTime(year, month, day);
         return DateFormat('MMM d, yyyy').format(dateTime);

@@ -101,9 +101,10 @@ class _CheckoutScreenWebState extends State<CheckoutScreenWeb> {
   Future<void> _handleWebPaymentSuccess(String paymentId) async {
     if (!mounted) return;
     try {
+      bool planSaved = false;
       switch (name) {
         case 'basePlan':
-          await planController.createUserPlans(
+          planSaved = await planController.createUserPlans(
             userId,
             planId,
             planName,
@@ -118,7 +119,7 @@ class _CheckoutScreenWebState extends State<CheckoutScreenWeb> {
           );
           break;
         case 'addonsPlan':
-          await planController.createUserAddonsPlans(
+          planSaved = await planController.createUserAddonsPlans(
             userId,
             planId,
             planName,
@@ -129,7 +130,7 @@ class _CheckoutScreenWebState extends State<CheckoutScreenWeb> {
           );
           break;
         case 'jobPlan':
-          await planController.createUserJobPlans(
+          planSaved = await planController.createUserJobPlans(
             userId,
             planId,
             planName,
@@ -140,7 +141,7 @@ class _CheckoutScreenWebState extends State<CheckoutScreenWeb> {
           );
           break;
         case 'webinarPlan':
-          await planController.createUserWebinarPlans(
+          planSaved = await planController.createUserWebinarPlans(
             userId,
             planId,
             planName,
@@ -151,7 +152,7 @@ class _CheckoutScreenWebState extends State<CheckoutScreenWeb> {
           );
           break;
         case 'posterPlan':
-          await planController.createUserPostImagePlans(
+          planSaved = await planController.createUserPostImagePlans(
             userId,
             planId,
             planName,
@@ -163,15 +164,29 @@ class _CheckoutScreenWebState extends State<CheckoutScreenWeb> {
           break;
       }
       if (!mounted) return;
-      showPaymentPopupMessage(
-        context,
-        true,
-        'Payment Successful!',
-        onContinuePressed: () => Get.offAllNamed('/viewPlanPageWeb'),
-      );
+      if (planSaved) {
+        showPaymentPopupMessage(
+          context,
+          true,
+          'Payment Successful!',
+          onContinuePressed: () => Get.offAllNamed('/viewPlanPageWeb'),
+        );
+      } else {
+        showPaymentPopupMessage(
+          context,
+          false,
+          'Payment was received, but activating your plan failed. Please '
+          'contact support with your payment reference so we can fix this.',
+        );
+      }
     } catch (e) {
       if (!mounted) return;
-      showPaymentPopupMessage(context, false, 'Something went wrong');
+      showPaymentPopupMessage(
+        context,
+        false,
+        'Payment was received, but activating your plan failed. Please '
+        'contact support with your payment reference so we can fix this.',
+      );
     }
   }
 

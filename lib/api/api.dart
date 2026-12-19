@@ -195,6 +195,19 @@ class Api {
     request.fields['adminId'] = adminId ?? "";
     request.fields['isAdmin'] = isAdmin ?? 'false';
 
+    // Guard against a non-finite (NaN/Infinity) latitude/longitude ever
+    // reaching the backend: Dart's double.parse/tryParse treats "NaN" as a
+    // valid, parseable double, so a failed geocode upstream can silently
+    // turn into the literal string "NaN" here instead of null/empty - which
+    // the backend then casts into address.geoLocation.coordinates and fails
+    // with a CastError. Sending "" for anything non-finite means geoLocation
+    // is simply omitted instead, matching an address that never geocoded.
+    String sanitizeCoordinate(String? value) {
+      if (value == null || value.isEmpty) return "";
+      final parsed = double.tryParse(value);
+      return (parsed != null && parsed.isFinite) ? value : "";
+    }
+
     request.fields['address'] = jsonEncode({
       "addressLine1": addressLine1 ?? "",
       "addressLine2": addressLine2 ?? "",
@@ -203,8 +216,8 @@ class Api {
       "city": city ?? "",
       "area": area ?? "",
       "pincode": pinCode ?? "",
-      "latitude": latitude ?? "",
-      "longitude": longitude ?? "",
+      "latitude": sanitizeCoordinate(latitude),
+      "longitude": sanitizeCoordinate(longitude),
     });
 
     final detailsData = {

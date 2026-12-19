@@ -8,7 +8,6 @@ import '../common_widgets/common_textstyles.dart';
 import '../modules/auth/login_screen/login_controller.dart';
 import '../modules/dashboard/jobController.dart';
 import '../api/api.dart';
-import '../modules/notification_page/notificationController.dart';
 
 
 
@@ -28,7 +27,6 @@ class FilterDrawer extends StatefulWidget {
 class _FilterDrawerContentState extends State<FilterDrawer> {
   final loginController = Get.put(LoginController());
   final jobController = Get.put(JobController());
-  final notificationController=Get.put(NotificationController());
 
   @override
   void initState() {
@@ -82,17 +80,32 @@ class _FilterDrawerContentState extends State<FilterDrawer> {
                   hint: "Select User Type",
                   fillColor: AppColors.white,
                   borderColor: Colors.grey.shade300,
-                  items: const [
-                    "Dental Clinic",
-                    "Dental Lab",
-                    "Dental Shop",
-                    "Dental Mechanic",
-                    "Dental Consultant",
-                    "Job Seekers",
-                  ],
+                  items: Api.userInfo.read('userType') == 'superAdmin'
+                      ? const [
+                          "All",
+                          "Dental Clinic",
+                          "Dental Lab",
+                          "Dental Shop",
+                          "Dental Mechanic",
+                          "Dental Consultant",
+                          "Job Seekers",
+                        ]
+                      : const [
+                          "Dental Clinic",
+                          "Dental Lab",
+                          "Dental Shop",
+                          "Dental Mechanic",
+                          "Dental Consultant",
+                          "Job Seekers",
+                        ],
                   selectedValue: loginController.filterUserType,
                   onChanged: (value) {
-                    loginController.filterUserType = value;
+                    // "All" (superAdmin only) means "don't filter by type" -
+                    // store it as no selection so the rest of the filter
+                    // pipeline (which only knows real userType values)
+                    // doesn't need to special-case it.
+                    loginController.filterUserType =
+                        value == 'All' ? null : value;
                     if (value != 'Dental Consultant') {
                       loginController.filterSelectedDegree = null;
                       loginController.filterSelectedAvailableLocations = [];
@@ -184,28 +197,6 @@ class _FilterDrawerContentState extends State<FilterDrawer> {
                     });
                   },
                 ),
-                const SizedBox(height: 20),
-                if (Api.userInfo.read('userType') == 'superAdmin')
-                  CustomDropdownField(
-                    hint: "Select User Type",
-                    fillColor: AppColors.white,
-                    borderColor: Colors.grey.shade300,
-                    items: const [
-                      "All",
-                      "Dental Clinic",
-                      "Dental Lab",
-                      "Dental Shop",
-                      "Dental Mechanic",
-                      "Dental Consultant",
-                      "Job Seekers"
-                    ],
-                    selectedValue: notificationController.selectedUserType?.isEmpty == true ? null:
-                    notificationController.selectedUserType,
-                    onChanged: (value) {
-                      notificationController.selectedUserType = value;
-                      notificationController.update();
-                    },
-                  ),
                 const SizedBox(height: 20),
 
                 _sectionTitle("Select Location"),

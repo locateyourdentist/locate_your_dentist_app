@@ -379,7 +379,12 @@ class _userTypeListState extends State<userTypeList> {
                                         Api.userInfo.read('sUserType') ?? "";
                                     print("ssuser$userType");
                                     String distance =
-                                        (loginController.selectedDistance1 ?? 0)
+                                        (double.tryParse(
+                                                  loginController
+                                                          .selectedDistance ??
+                                                      '',
+                                                ) ??
+                                                0)
                                             .toString();
 
                                     bool useLocation =

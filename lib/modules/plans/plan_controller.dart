@@ -1261,7 +1261,7 @@ class PlanController extends GetxController {
     }
   }
 
-  Future<void> createUserAddonsPlans(
+  Future<bool> createUserAddonsPlans(
     String userId,
     String addOnsPlanId,
     String addOnsPlanName,
@@ -1279,7 +1279,7 @@ class PlanController extends GetxController {
       isLoading = false;
       update();
       Get.snackbar("No Internet", "Please check your connection");
-      return;
+      return false;
     }
     try {
       final response = await api.createAddonsUserPlans(
@@ -1317,14 +1317,17 @@ class PlanController extends GetxController {
           context,
         );
         //showCustomToast(context,  "Plan added successfully",);
+        return true;
       } else {
         showCustomToast(
           context,
           "plan not added,${data["message"] ?? "error"}",
         );
+        return false;
       }
     } catch (error) {
       print('createUserAddonsPlans error $error');
+      return false;
     } finally {
       isLoading = false;
       update();
@@ -1546,7 +1549,7 @@ class PlanController extends GetxController {
     }
   }
 
-  Future<void> createUserJobPlans(
+  Future<bool> createUserJobPlans(
     String userId,
     String jobPlansId,
     String jobPlanName,
@@ -1564,7 +1567,7 @@ class PlanController extends GetxController {
       isLoading = false;
       update();
       Get.snackbar("No Internet", "Please check your connection");
-      return;
+      return false;
     }
     try {
       final response = await api.createJobUserPlans(
@@ -1601,21 +1604,24 @@ class PlanController extends GetxController {
           Api.userInfo.read('area'),
           context,
         );
+        return true;
       } else {
         showCustomToast(
           context,
           "Plan can not get error,${data["message"] ?? "error"}",
         );
+        return false;
       }
     } catch (error) {
       print('createUserJobPlans error $error');
+      return false;
     } finally {
       isLoading = false;
       update();
     }
   }
 
-  Future<void> createUserWebinarPlans(
+  Future<bool> createUserWebinarPlans(
     String userId,
     String webinarPlanId,
     String webinarUserPlansName,
@@ -1633,7 +1639,7 @@ class PlanController extends GetxController {
       isLoading = false;
       update();
       Get.snackbar("No Internet", "Please check your connection");
-      return;
+      return false;
     }
     try {
       final response = await api.createWebinarUserPlan(
@@ -1670,21 +1676,24 @@ class PlanController extends GetxController {
           Api.userInfo.read('area'),
           context,
         );
+        return true;
       } else {
         showCustomToast(
           context,
           "Plan can not get error,${data["message"] ?? "error"}",
         );
+        return false;
       }
     } catch (error) {
       print('createUserWebinarPlans error $error');
+      return false;
     } finally {
       isLoading = false;
       update();
     }
   }
 
-  Future<void> createUserPostImagePlans(
+  Future<bool> createUserPostImagePlans(
     String userId,
     String postImagesPlanId,
     String postPlanName,
@@ -1702,7 +1711,7 @@ class PlanController extends GetxController {
       isLoading = false;
       update();
       Get.snackbar("No Internet", "Please check your connection");
-      return;
+      return false;
     }
     try {
       final response = await api.createPostImageUserPlans(
@@ -1739,14 +1748,17 @@ class PlanController extends GetxController {
           Api.userInfo.read('area'),
           context,
         );
+        return true;
       } else {
         showCustomToast(
           context,
           "Plan can not get error,${data["message"] ?? "error"}",
         );
+        return false;
       }
     } catch (error) {
       print('createUserPostImagePlans error $error');
+      return false;
     } finally {
       isLoading = false;
       update();

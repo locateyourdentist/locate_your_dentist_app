@@ -101,6 +101,14 @@ class _SalePostWebPageState extends State<SalePostWebPage> {
 
   final mobileController = TextEditingController();
   final QuillController messageQuillController = QuillController.basic();
+  // QuillEditor.basic() creates a brand new FocusNode/ScrollController on
+  // every call when none are passed in, which on web tears down and
+  // reattaches the browser's text-input/IME connection on every rebuild of
+  // this page (image picking, toggles, etc. all call setState here) and
+  // makes typing effectively impossible. Keeping these as stable fields so
+  // the same instances are reused across rebuilds fixes that.
+  final FocusNode _messageFocusNode = FocusNode();
+  final ScrollController _messageScrollController = ScrollController();
   final priceController = TextEditingController();
   final PlanController planController = Get.put(PlanController());
 
@@ -129,6 +137,8 @@ class _SalePostWebPageState extends State<SalePostWebPage> {
   void dispose() {
     mobileController.dispose();
     messageQuillController.dispose();
+    _messageFocusNode.dispose();
+    _messageScrollController.dispose();
     priceController.dispose();
     super.dispose();
   }
@@ -643,10 +653,14 @@ class _SalePostWebPageState extends State<SalePostWebPage> {
                                       height: 350,
                                       child: QuillEditor.basic(
                                         controller: messageQuillController,
+                                        focusNode: _messageFocusNode,
+                                        scrollController:
+                                            _messageScrollController,
                                         config: const QuillEditorConfig(
                                           placeholder:
                                               "Describe the item you're selling...",
                                           padding: EdgeInsets.all(10),
+                                          scrollable: false,
                                         ),
                                       ),
                                     ),

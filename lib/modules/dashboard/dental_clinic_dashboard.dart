@@ -960,7 +960,13 @@ class _DentalClinicDashboardState extends State<DentalClinicDashboard> {
                                     child: TabBarView(
                                       children: [
                                         jobController.jobList.isEmpty
-                                            ? buildShimmerEmptyWidget(size)
+                                            ? buildEmptyState(
+                                                context,
+                                                message: "No Data found",
+                                                icon:
+                                                    Icons.work_history_outlined,
+                                              )
+                                            // buildShimmerEmptyWidget(size)
                                             : AnimationLimiter(
                                                 child: ListView.builder(
                                                   itemCount: jobController

@@ -147,8 +147,9 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
     }
 
     try {
+      bool planSaved = false;
       if (name == 'basePlan') {
-        await planController.createUserPlans(
+        planSaved = await planController.createUserPlans(
           userId,
           planId.toString(),
           planName.toString(),
@@ -161,24 +162,9 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
           videoSize,
           context,
         );
-
-        await generateInvoice(
-          amount: double.parse(amount.toString()),
-          planName: planName.toString(),
-          planType: name.toString(),
-          startDate: startDate,
-          endDate: endDate,
-        );
       }
       if (name == 'addonsPlan') {
-        await generateInvoice(
-          amount: double.parse(amount.toString()),
-          planName: planName.toString(),
-          planType: name.toString(),
-          startDate: startDate,
-          endDate: endDate,
-        );
-        await planController.createUserAddonsPlans(
+        planSaved = await planController.createUserAddonsPlans(
           userId,
           planId.toString(),
           planName.toString(),
@@ -196,7 +182,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
         // );
       }
       if (name == 'jobPlan') {
-        await planController.createUserJobPlans(
+        planSaved = await planController.createUserJobPlans(
           userId,
           planId.toString(),
           planName.toString(),
@@ -204,17 +190,10 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
           startDate,
           endDate,
           context,
-        );
-        await generateInvoice(
-          amount: double.parse(amount.toString()),
-          planName: planName.toString(),
-          planType: name,
-          startDate: startDate,
-          endDate: endDate,
         );
       }
       if (name == 'webinarPlan') {
-        await planController.createUserWebinarPlans(
+        planSaved = await planController.createUserWebinarPlans(
           userId,
           planId.toString(),
           planName.toString(),
@@ -222,17 +201,10 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
           startDate,
           endDate,
           context,
-        );
-        await generateInvoice(
-          amount: double.parse(amount.toString()),
-          planName: planName.toString(),
-          planType: name.toString(),
-          startDate: startDate,
-          endDate: endDate,
         );
       }
       if (name == 'postPlan') {
-        await planController.createUserPostImagePlans(
+        planSaved = await planController.createUserPostImagePlans(
           userId,
           planId.toString(),
           planName.toString(),
@@ -241,6 +213,14 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
           endDate,
           context,
         );
+      }
+
+      hideLoadingDialog();
+
+      if (planSaved) {
+        // Only record the invoice once the plan is actually confirmed saved
+        // server-side — generating one for a failed save would show the
+        // user a receipt for a plan they never actually got.
         await generateInvoice(
           amount: double.parse(amount.toString()),
           planName: planName.toString(),
@@ -248,16 +228,25 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
           startDate: startDate,
           endDate: endDate,
         );
+        showPaymentPopupMessage(context, true, 'Payment Successful!');
+      } else {
+        showPaymentPopupMessage(
+          context,
+          false,
+          'Payment was received, but activating your plan failed. Please '
+          'contact support with your payment reference so we can fix this.',
+        );
       }
-      hideLoadingDialog();
-
-      showPaymentPopupMessage(context, true, 'Payment Successful!');
     } catch (e) {
       hideLoadingDialog();
 
-      showPaymentPopupMessage(context, false, 'Something went wrong');
+      showPaymentPopupMessage(
+        context,
+        false,
+        'Payment was received, but activating your plan failed. Please '
+        'contact support with your payment reference so we can fix this.',
+      );
     }
-    showPaymentPopupMessage(context, true, 'Payment Successful!');
   }
 
   void _handlePaymentError(PaymentFailureResponse response) {
